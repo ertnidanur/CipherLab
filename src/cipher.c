@@ -5,7 +5,6 @@
 
 #include "cipher.h"
 
-/* Caesar Encryption */
 void caesarEncrypt(
     const char *input,
     char *output,
@@ -125,7 +124,6 @@ int vigenereEncrypt(
     return 1;
 }
 
-/* Vigenere Decryption */
 int vigenereDecrypt(
     const char *input,
     char *output,
@@ -190,7 +188,6 @@ int vigenereDecrypt(
     return 1;
 }
 
-/* Atbash Encryption / Decryption */
 void atbashTransform(
     const char *input,
     char *output,

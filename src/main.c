@@ -40,13 +40,12 @@ int historyCount = 0;
 
 Statistics statistics = {0, 0, 0};
 
-/* Language helper */
+
 const char *msg(const char *tr, const char *en)
 {
     return currentLanguage == TURKISH ? tr : en;
 }
 
-/* Safe string input */
 int readLine(const char *prompt, char *buffer, size_t capacity)
 {
     size_t length;
@@ -83,7 +82,6 @@ int readLine(const char *prompt, char *buffer, size_t capacity)
     return 1;
 }
 
-/* Safe integer input */
 int readInteger(const char *prompt, int *value)
 {
     char buffer[64];
@@ -113,7 +111,6 @@ int readInteger(const char *prompt, int *value)
     return 1;
 }
 
-/* Display application banner */
 void showBanner(void)
 {
     printf("\n");
@@ -125,7 +122,6 @@ void showBanner(void)
     printf("================================================\n");
 }
 
-/* Main menu */
 void showMainMenu(void)
 {
     printf("\n");
@@ -143,7 +139,6 @@ void showMainMenu(void)
     printf("------------------------------------------------\n");
 }
 
-/* Select encryption algorithm */
 int selectAlgorithm(void)
 {
     int choice;
@@ -165,7 +160,6 @@ int selectAlgorithm(void)
     return choice;
 }
 
-/* Get algorithm name */
 const char *algorithmName(int algorithm)
 {
     switch (algorithm)
@@ -184,7 +178,6 @@ const char *algorithmName(int algorithm)
     }
 }
 
-/* Record operations */
 void addHistory(const char *operation,
                 const char *algorithm,
                 size_t characters)
@@ -227,7 +220,6 @@ void addHistory(const char *operation,
     statistics.totalCharacters += characters;
 }
 
-/* Apply selected cipher */
 int transformText(
     const char *input,
     char *output,
@@ -262,7 +254,6 @@ int transformText(
     }
 }
 
-/* Text encryption and decryption */
 void textOperation(int encrypt)
 {
     char input[MAX_TEXT];
@@ -372,7 +363,6 @@ void textOperation(int encrypt)
                strlen(input));
 }
 
-/* Read text file */
 int readFileContent(const char *path,
                     char *buffer,
                     size_t capacity,
@@ -417,8 +407,6 @@ int readFileContent(const char *path,
 
     return 1;
 }
-
-/* Write output file */
 int writeFileContent(const char *path,
                      const char *content,
                      size_t length)
@@ -445,7 +433,6 @@ int writeFileContent(const char *path,
     return 1;
 }
 
-/* File operations */
 void fileOperation(void)
 {
     char inputPath[MAX_PATH];
@@ -595,7 +582,6 @@ void fileOperation(void)
         length);
 }
 
-/* Analysis screen */
 void showAnalysis(void)
 {
     printf("\n================================================\n");
@@ -624,7 +610,6 @@ void showAnalysis(void)
     printf("================================================\n");
 }
 
-/* Operation history */
 void showHistory(void)
 {
     int i;
@@ -655,7 +640,6 @@ void showHistory(void)
     printf("\n================================================\n");
 }
 
-/* Language selection */
 void selectLanguage(void)
 {
     int choice;
@@ -690,7 +674,6 @@ void selectLanguage(void)
     }
 }
 
-/* Main application */
 int main(void)
 {
     int choice;
